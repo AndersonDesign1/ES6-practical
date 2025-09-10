@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Profile Explorer</title>
+    <link href="./src/style.css" rel="stylesheet" />
+  </head>
+  <body
+    class="min-h-screen bg-white text-gray-900 dark:bg-slate-900 dark:text-white transition-colors duration-300"
+  >
+    <nav
+      class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 shadow-lg text-white"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="fab fa-github text-3xl"></i>
+          <h1 class="text-2xl font-bold">GitHub Profile Explorer</h1>
+        </div>
+        <button
+          id="toggleTheme"
+          class="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 backdrop-blur-sm transition-all duration-200 hover:bg-white/20"
+        >
+          <i id="sunIcon" class="fas fa-sun hidden"></i>
+          <i id="moonIcon" class="fas fa-moon"></i>
+          <span>Theme</span>
+        </button>
+      </div>
+    </nav>
+
+    <section
+      class="flex flex-col items-center bg-gradient-to-b from-blue-50 to-transparent p-8 dark:from-slate-800 dark:to-transparent"
+    >
+      <div class="relative w-80 max-w-full">
+        <div class="relative">
+          <i
+            class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          ></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="google"
+            class="w-full rounded-2xl border-2 border-gray-200 bg-white px-4 py-3 pl-10 pr-4 text-gray-900 placeholder-gray-500 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
+          />
+        </div>
+        <ul
+          id="suggestions"
+          class="absolute z-20 mt-2 hidden max-h-60 w-full overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-600 dark:bg-gray-800"
+        >
+          <li class="p-3 text-center text-sm text-gray-500 dark:text-gray-400">
+            Start typing to see suggestions...
+          </li>
+        </ul>
+      </div>
+      <div class="mt-4 flex gap-3">
+        <button
+          id="searchBtn"
+          class="transform rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl"
+        >
+          Search Profile
+        </button>
+        <button
+          id="clearBtn"
+          class="hidden rounded-2xl border border-gray-200 bg-gray-100 px-6 py-3 font-semibold text-gray-900 transition-all duration-200 hover:bg-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+        >
+          Clear
+        </button>
+      </div>
+    </section>
+
+    <div id="loading" class="hidden p-12 text-center">
+      <div class="inline-flex flex-col items-center gap-4">
+        <div class="relative">
+          <div
+            class="h-12 w-12 animate-spin rounded-full border-4 border-blue-200 dark:border-gray-600"
+          ></div>
+          <div
+            class="absolute left-0 top-0 h-12 w-12 animate-spin rounded-full border-4 border-transparent border-t-blue-600"
+          ></div>
+        </div>
+        <p class="text-lg font-medium text-gray-600 dark:text-gray-300">
+          Loading profile...
+        </p>
+      </div>
+    </div>
+
+    <div id="error" class="mx-auto hidden max-w-2xl p-6">
+      <div
+        class="rounded-2xl border border-red-200 bg-red-50 px-6 py-4 text-red-700 shadow-lg dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
+      ></div>
+    </div>
+
+    <section id="profile" class="p-8 max-w-4xl mx-auto"></section>
+
+    <section id="controls" class="p-8 max-w-6xl mx-auto hidden">
+      <div
+        class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-lg"
+      >
+        <h3 class="text-lg font-semibold text-[var(--foreground)] mb-4">
+          Sort & Filter
+        </h3>
+
+        <div class="flex flex-wrap gap-3 mb-6">
+          <button
+            data-sort="stars"
+            class="sort-btn bg-[var(--secondary)] text-[var(--secondary-foreground)] px-4 py-2 rounded-xl hover:bg-[var(--muted)] transition-all duration-200 font-medium border border-[var(--border)]"
+          >
+            ⭐ Sort by Stars
+          </button>
+          <button
+            data-sort="forks"
+            class="sort-btn bg-[var(--secondary)] text-[var(--secondary-foreground)] px-4 py-2 rounded-xl hover:bg-[var(--muted)] transition-all duration-200 font-medium border border-[var(--border)]"
+          >
+            🍴 Sort by Forks
+          </button>
+          <button
+            data-sort="updated"
+            class="sort-btn bg-[var(--secondary)] text-[var(--secondary-foreground)] px-4 py-2 rounded-xl hover:bg-[var(--muted)] transition-all duration-200 font-medium border border-[var(--border)]"
+          >
+            📅 Sort by Updated
+          </button>
+        </div>
+
+        <div class="flex gap-3 flex-wrap" id="langFilters"></div>
+      </div>
+    </section>
+
+    <section
+      id="repos"
+      class="p-8 max-w-6xl mx-auto grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+    ></section>
+
+    <script defer type="module" src="/src/main.js"></script>
+  </body>
+</html>
